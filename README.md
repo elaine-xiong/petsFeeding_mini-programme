@@ -1,20 +1,25 @@
-    Situation
-			我们开发了一个微信小程序，用于管理宠物喂食，包括用户登录、宠物管理、喂食记录和投喂控制等功能。
-			团队中我主要负责后端开发和数据库设计。
-		Task
-			设计数据库结构；
-			开发REST API；
-			完成前后端的数据联调；
-			保证用户操作能够正确同步到数据库。
-		Action
-			我首先设计了MySQL数据库，包括users、pets、feeding_records、nfc_records和feed_commands五张业务表，并建立主外键关系。
-			随后使用Node.js和Express开发RESTful接口，实现用户登录、添加宠物、查询宠物以及发送投喂指令等功能。
-			最后，我负责与微信小程序进行联调，通过wx.request调用接口，实现数据在前端、后端和数据库之间的完整流转。
-			在联调过程中，我还定位并解决了数据库外键约束、时间格式兼容以及接口通信等问题。
-		R
-			最终完成了整个后端系统的开发，实现了用户、宠物以及喂食数据的统一管理，小程序能够完成登录、宠物配置和投喂记录等完整业务流程。
-    Problem
-      - 外键约束导致宠物无法插入；
-  		- 前后端字段命名不一致；
-  		- MySQL datetime 与 ISO 时间格式不兼容；
-  		- 微信开发者工具访问本地 Node 服务时的 IP 配置问题。
+# IoT Automatic Pet Feeder — WeChat Mini Program
+
+A hardware-software integrated WeChat Mini Program for smart pet feeding management, supporting remote feeding commands, NFC eating-log synchronization, pet profile management, and feeding history visualization.
+
+## Architecture & Tech Stack
+
+- **Frontend**: WeChat Mini Program (`app.js`, `pages/`, `utils/`) communicating via `wx.request`
+- **Backend**: Node.js + Express RESTful API (`backend/`)
+- **Database**: MySQL (relational schema with primary/foreign-key constraints and indexes)
+
+## Core Features
+
+- **User & Pet Management**: User login, pet profile creation, and multi-device querying.
+- **Remote Feeding Control**: Issue and persist remote feed commands with request validation and deduplication guards against network retries.
+- **NFC Synchronization & History**: Store and query feeding and NFC logs across five normalized tables (`users`, `pets`, `feeding_records`, `nfc_records`, `feed_commands`).
+
+## Directory Structure
+
+```text
+.
+├── app.js / app.json / app.wxss   # Mini Program entry & global config
+├── pages/                         # Mini Program pages
+├── utils/                         # Shared frontend utilities
+└── backend/                       # Node.js + Express API server & MySQL integration
+```
